@@ -1,0 +1,160 @@
+{
+  "project": "demo-clinica",
+  "version": 1,
+  "schema_version": 2,
+  "created_at": "2026-06-29",
+  "inherits_from": "~/Documents/inkbrand-shared/inkbrand-design-system.json",
+
+  "identity": {
+    "name": "Médica Austral",
+    "slogan": "Diagnóstico claro. Atención real.",
+    "tone": "profesional, confiable, cercano sin ser informal",
+    "personality": ["preciso", "humano", "moderno", "accesible"],
+    "target": "pacientes de San Rafael (25-65 años) que buscan atención médica especializada con turno digital y sin fricciones",
+    "voice": {
+      "formality": 3,
+      "complexity": 2,
+      "character": 2,
+      "emotion": 3
+    }
+  },
+
+  "_palette_note": "Hereda tri-color sistémico Inkbrand (#3B4EFC process / #7B2DFF transform / #AAFF00 result) como acento clínico. Primary ajustado a azul más profundo/confiable para salud. Background dark limpio, no sobre-dramatizado.",
+
+  "colors": {
+    "primary":    { "hex": "#1A2FF0", "use": "CTAs principales, iconos activos, badges de especialidad — azul diagnóstico" },
+    "secondary":  { "hex": "#7B2DFF", "use": "hover states, detalles activos, etiquetas de sección — violeta Inkbrand" },
+    "accent":     { "hex": "#AAFF00", "use": "tag de confirmación, dot activo en agenda, estado 'turno confirmado' — lima neón Inkbrand" },
+    "neutral":    { "hex": "#0D0D14", "use": "background de secciones dark, fondo hero — heredado de inkbrand dark section" },
+    "text_dark":  { "hex": "#09090E", "use": "texto sobre fondo claro (secciones light)" },
+    "text_light": { "hex": "#E4E4F2", "use": "texto sobre fondo dark (hero, secciones oscuras)" }
+  },
+
+  "colors_extended": {
+    "_note": "Tokens de superficie heredados de inkbrand-design-system.json para consistencia de cards y layouts",
+    "surface_dark":  "#0E0E1E",
+    "surface_light": "#EEEEF6",
+    "bg_light":      "#F7F7FC",
+    "muted":         "rgba(9,9,14,0.38)",
+    "border_subtle": "rgba(9,9,14,0.08)",
+    "process_tag_bg": "rgba(26,47,240,0.10)",
+    "process_tag_bd": "rgba(26,47,240,0.28)"
+  },
+
+  "typography": {
+    "heading": {
+      "family": "Space Grotesk",
+      "weights": ["500", "600", "700"],
+      "source": "google_fonts",
+      "url": "https://fonts.google.com/specimen/Space+Grotesk",
+      "google_import": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    },
+    "body": {
+      "family": "Manrope",
+      "weights": ["300", "400", "500"],
+      "source": "google_fonts",
+      "url": "https://fonts.google.com/specimen/Manrope",
+      "google_import": "https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap"
+    },
+    "accent": {
+      "family": "ui-monospace, SF Mono, Cascadia Code, Fira Code, monospace",
+      "weights": ["400"],
+      "source": "system",
+      "url": null,
+      "use": "labels de estado de turno (idle/loading/success), horarios, numeración de sección (01/02/03)"
+    }
+  },
+
+  "typography_pair": {
+    "heading": "Space Grotesk",
+    "body": "Manrope",
+    "accent": "monospace system stack",
+    "rationale": "Herencia directa del sistema Inkbrand — Space Grotesk como voz técnica/precisa (coherente con salud) + Manrope para cuerpo legible y humano. Monospace para status de turno y datos clínicos numéricos."
+  },
+
+  "mood_vector": {
+    "editorial": 2,
+    "minimal": 6,
+    "luxury": 3,
+    "brutalist": 1,
+    "immersive": 4,
+    "playful": 1,
+    "retro": 0,
+    "industrial": 3
+  },
+
+  "reference_ids": [],
+
+  "anti_patterns_HIGH": [
+    "NO usar fotografías de caras generadas por IA para el equipo médico — usar siluetas, manos, ambiente de consultorio, equipamiento",
+    "NO usar ilustraciones flat-design ni iconos cartoon — solo SVG lineales o fotografía de calidad",
+    "NO usar gradientes de texto agresivos ni color washing sobre imágenes",
+    "NO usar border-radius decorativo en cards/layouts — angular en contenido, pill solo en botones CTA",
+    "NO usar tono alarmista ni dramático ('Tu salud en riesgo') — confianza sin over-dramatizar",
+    "NO usar stock photography genérica con modelos posando — instalaciones reales o fotorrealistas sin rostros reconocibles",
+    "NO usar verde hospitalario genérico (#008000, #27AE60) — la marca usa azul diagnóstico como primary, no el verde 'clásico de salud'",
+    "NO usar gradientes púrpura sobre blanco — reservar --color-transform para hover states, no como background dominante",
+    "NO usar emojis en ningún texto de la UI — iconos vectoriales Lucide"
+  ],
+
+  "extraction_metadata": {
+    "source": "brand_textual",
+    "confidence": 95,
+    "figma_raster_detected": false,
+    "palette_hex_raw": ["#1A2FF0", "#7B2DFF", "#AAFF00", "#0D0D14", "#09090E", "#E4E4F2"],
+    "typography_inferred_confidence": 99,
+    "awesome_design_md_consulted": [],
+    "_note": "Paleta derivada del inkbrand-design-system.json (tokens verificados verbatim). Primary ajustado de #3B4EFC a #1A2FF0 para lectura más profunda/confiable en contexto médico."
+  },
+
+  "asset_specs": {
+    "hero_instalaciones": {
+      "width": 1920,
+      "height": 1080,
+      "format": "PNG",
+      "prompt_hint": "modern medical clinic interior, clean reception area, dark ambient lighting with blue accent lights, no people visible, high-end equipment, San Rafael Argentina aesthetic",
+      "variants": ["desktop_1920x1080", "mobile_768x1024"]
+    },
+    "consultorio": {
+      "width": 1200,
+      "height": 800,
+      "format": "PNG",
+      "prompt_hint": "modern doctor's office, clean desk, medical equipment, neutral dark tones with warm accent, no faces, professional atmosphere"
+    },
+    "equipamiento": {
+      "width": 800,
+      "height": 800,
+      "format": "PNG",
+      "prompt_hint": "medical diagnostic equipment detail shot, modern ultrasound or imaging machine, clinical precision, dark background, blue accent light"
+    },
+    "equipo_medico_N": {
+      "width": 400,
+      "height": 500,
+      "format": "PNG",
+      "prompt_hint": "medical professional in white coat, silhouette or partial view (hands on desk, looking at screen), NO face generated by AI, warm professional lighting, clinic background",
+      "_warning": "VERIFICAR MANUALMENTE cada imagen generada para el equipo — rechazar cualquier cara de IA poco natural"
+    },
+    "thumbnail": {
+      "width": 1200,
+      "height": 630,
+      "format": "PNG",
+      "use": "Open Graph / redes sociales"
+    }
+  },
+
+  "prompt_ingredients": {
+    "style_tags": [
+      "modern medical clinic",
+      "dark professional",
+      "clinical precision",
+      "electric blue accent",
+      "Argentine Patagonian aesthetic",
+      "high-end healthcare",
+      "clean minimalist",
+      "photorealistic architectural interior"
+    ],
+    "photo_style": "architectural interior photography, clinical and clean, dark ambient with controlled blue electric accent lighting, no visible faces, professional healthcare environment, shallow depth of field on equipment details",
+    "logo_style": "wordmark medical, clean geometric, dark background version and white version, minimal medical cross or abstract line element, Space Grotesk weight 600",
+    "avoid_global": "AI-generated faces, stock photography models posing, green medical cross (use blue instead), cartoon or illustration style, gradient text, visible watermarks, emojis, flat design icons, playful or childish elements, generic hospital vibes, orange or red color temperature"
+  }
+}

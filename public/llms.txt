@@ -1,0 +1,35 @@
+# Médica Austral
+
+> Centro médico integral en San Rafael, Mendoza. Diagnóstico claro. Atención real.
+
+Médica Austral es un centro médico de San Rafael, Mendoza, Argentina. Ofrece atención en 8 especialidades médicas con más de 15 años de trayectoria en la región.
+
+## Especialidades
+
+- Clínica Médica
+- Cardiología
+- Ginecología y Obstetricia
+- Traumatología y Ortopedia
+- Pediatría
+- Dermatología
+- Nutrición Clínica
+- Laboratorio y Diagnóstico
+
+## Turnos
+
+Turnos online disponibles en https://demo-clinica.vercel.app/#turnos
+
+## Contacto
+
+- Dirección: Avenida Constitución 1480, San Rafael, Mendoza
+- Teléfono: +54 260 447-8800
+- Email: turnos@medicaaustral.com.ar
+- Horario: Lunes a viernes 8:00–20:00, Sábados 8:00–13:00
+
+## Obras Sociales
+
+OSDE, Swiss Medical, Galeno, OSPRA, OSPECOM, IOMA, Sancor Salud, Medifé, PAMI, Particular.
+
+---
+
+*Nota: Este es un sitio de demostración de Inkbrand. Los datos son ficticios.*

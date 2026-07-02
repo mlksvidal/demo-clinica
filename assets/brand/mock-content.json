@@ -1,0 +1,203 @@
+{
+  "_meta": {
+    "proyecto": "demo-clinica",
+    "marca": "Médica Austral",
+    "uso": "Contenido mock para demo outreach Inkbrand — San Rafael, Mendoza",
+    "generado": "2026-06-29"
+  },
+
+  "clinica": {
+    "nombre": "Médica Austral",
+    "nombre_legal": "Centro Médico Austral S.R.L.",
+    "tagline": "Diagnóstico claro. Atención real.",
+    "descripcion": "Centro médico integral con más de 15 años en San Rafael. Combinamos la calidez de la atención personalizada con tecnología de diagnóstico de vanguardia.",
+    "direccion": "Avenida Constitución 1480, San Rafael, Mendoza",
+    "telefono": "+54 260 447-8800",
+    "whatsapp": "+54 260 447-8800",
+    "email": "turnos@medicaaustral.com.ar",
+    "horario_general": "Lunes a viernes 8:00 – 20:00 · Sábados 8:00 – 13:00",
+    "instagram": "@medicaaustral",
+    "url": "https://demo-clinica.vercel.app"
+  },
+
+  "especialidades": [
+    {
+      "id": "clinica-medica",
+      "nombre": "Clínica Médica",
+      "descripcion_corta": "Atención general del adulto, controles anuales, manejo de enfermedades crónicas y derivaciones.",
+      "icono": "stethoscope",
+      "tag_color": "process",
+      "duracion_turno_min": 30
+    },
+    {
+      "id": "cardiologia",
+      "nombre": "Cardiología",
+      "descripcion_corta": "Electrocardiograma, ecocardiograma, Holter y evaluación de riesgo cardiovascular.",
+      "icono": "heart-pulse",
+      "tag_color": "transform",
+      "duracion_turno_min": 40
+    },
+    {
+      "id": "ginecologia",
+      "nombre": "Ginecología y Obstetricia",
+      "descripcion_corta": "Control ginecológico anual, embarazo de bajo riesgo, ecografías obstétricas y PAP.",
+      "icono": "baby",
+      "tag_color": "process",
+      "duracion_turno_min": 30
+    },
+    {
+      "id": "traumatologia",
+      "nombre": "Traumatología y Ortopedia",
+      "descripcion_corta": "Lesiones deportivas, fracturas, patología de columna y rehabilitación articular.",
+      "icono": "bone",
+      "tag_color": "process",
+      "duracion_turno_min": 30
+    },
+    {
+      "id": "pediatria",
+      "nombre": "Pediatría",
+      "descripcion_corta": "Controles de crecimiento, vacunación, enfermedades frecuentes y seguimiento del desarrollo.",
+      "icono": "shield-check",
+      "tag_color": "transform",
+      "duracion_turno_min": 25
+    },
+    {
+      "id": "dermatologia",
+      "nombre": "Dermatología",
+      "descripcion_corta": "Diagnóstico y tratamiento de afecciones cutáneas, lesiones pigmentadas y dermatología estética básica.",
+      "icono": "scan-face",
+      "tag_color": "process",
+      "duracion_turno_min": 30
+    },
+    {
+      "id": "nutricion",
+      "nombre": "Nutrición Clínica",
+      "descripcion_corta": "Planes alimentarios personalizados, manejo de obesidad, diabetes y trastornos metabólicos.",
+      "icono": "salad",
+      "tag_color": "result",
+      "duracion_turno_min": 45
+    },
+    {
+      "id": "laboratorio",
+      "nombre": "Laboratorio & Diagnóstico",
+      "descripcion_corta": "Análisis clínicos completos, resultados en 24 h. Ecografía general, Doppler y radiología digital.",
+      "icono": "flask-conical",
+      "tag_color": "transform",
+      "duracion_turno_min": 15,
+      "_note": "No requiere médico asignado — se lista como servicio sin card de profesional"
+    }
+  ],
+
+  "equipo": [
+    {
+      "id": "doc-1",
+      "nombre": "Dra. Valentina Ríos",
+      "especialidad": "Clínica Médica",
+      "especialidad_id": "clinica-medica",
+      "matricula": "MN 48.312",
+      "descripcion": "Médica clínica con formación en medicina interna. Atención integral del adulto con foco en enfermedades crónicas y prevención.",
+      "anos_experiencia": 12,
+      "atiende": ["Lunes", "Miércoles", "Viernes"],
+      "foto_slot": "doc-1",
+      "foto_instruccion": "silueta o foto desde atrás / de costado en consultorio — NO generar cara con IA"
+    },
+    {
+      "id": "doc-2",
+      "nombre": "Dr. Martín Albornoz",
+      "especialidad": "Cardiología",
+      "especialidad_id": "cardiologia",
+      "matricula": "MN 52.870",
+      "descripcion": "Cardiólogo clínico e intervencionista. Especializado en insuficiencia cardíaca, arritmias y prevención cardiovascular.",
+      "anos_experiencia": 18,
+      "atiende": ["Martes", "Jueves"],
+      "foto_slot": "doc-2",
+      "foto_instruccion": "manos sobre escritorio con estetoscopio o equipo médico — NO cara de IA"
+    },
+    {
+      "id": "doc-3",
+      "nombre": "Dra. Camila Peralta",
+      "especialidad": "Ginecología y Obstetricia",
+      "especialidad_id": "ginecologia",
+      "matricula": "MN 61.445",
+      "descripcion": "Obstetra y ginecóloga con subespecialidad en seguimiento de embarazo de alto riesgo y salud reproductiva.",
+      "anos_experiencia": 9,
+      "atiende": ["Lunes", "Miércoles", "Viernes"],
+      "foto_slot": "doc-3",
+      "foto_instruccion": "ambiente de consultorio ginecológico — equipo de ecografía, NO cara de IA"
+    },
+    {
+      "id": "doc-4",
+      "nombre": "Dr. Ignacio Ferreira",
+      "especialidad": "Traumatología y Ortopedia",
+      "especialidad_id": "traumatologia",
+      "matricula": "MN 44.901",
+      "descripcion": "Traumatólogo ortopédico con entrenamiento en artroscopía y medicina deportiva. Referente en lesiones de rodilla y hombro.",
+      "anos_experiencia": 15,
+      "atiende": ["Martes", "Jueves", "Sábados"],
+      "foto_slot": "doc-4",
+      "foto_instruccion": "modelo anatómico de hueso/articulación en manos — plano detalle, NO cara de IA"
+    },
+    {
+      "id": "doc-5",
+      "nombre": "Dra. Luciana Tejada",
+      "especialidad": "Pediatría",
+      "especialidad_id": "pediatria",
+      "matricula": "MN 57.223",
+      "descripcion": "Pediatra con formación en neonatología. Atención de niños desde el nacimiento hasta los 16 años, con énfasis en desarrollo y vacunación.",
+      "anos_experiencia": 11,
+      "atiende": ["Lunes", "Martes", "Jueves"],
+      "foto_slot": "doc-5",
+      "foto_instruccion": "ambiente cálido de pediatría (juguetes, colores suaves) sin personas — NO cara de IA"
+    },
+    {
+      "id": "doc-6",
+      "nombre": "Dr. Sebastián Morán",
+      "especialidad": "Dermatología",
+      "especialidad_id": "dermatologia",
+      "matricula": "MN 63.780",
+      "descripcion": "Dermatólogo clínico con formación en dermatoscopía digital. Diagnóstico de lesiones pigmentadas y manejo de patología crónica cutánea.",
+      "anos_experiencia": 7,
+      "atiende": ["Miércoles", "Viernes"],
+      "foto_slot": "doc-6",
+      "foto_instruccion": "dermatoscopio sobre superficie — plano detalle de instrumento, NO cara de IA"
+    }
+  ],
+
+  "obras_sociales": [
+    { "id": "osde", "nombre": "OSDE", "plan_minimo": "210" },
+    { "id": "swiss-medical", "nombre": "Swiss Medical", "plan_minimo": "SM-C" },
+    { "id": "galeno", "nombre": "Galeno Argentina", "plan_minimo": "Básico" },
+    { "id": "ospra", "nombre": "OSPRA (Obra Social del Personal Rural)", "plan_minimo": "Activo" },
+    { "id": "ospecom", "nombre": "OSPECOM (Obra Social de Comercio)", "plan_minimo": "Activo" },
+    { "id": "ioma", "nombre": "IOMA (Mendoza)", "plan_minimo": "Activo" },
+    { "id": "sancor-salud", "nombre": "Sancor Salud", "plan_minimo": "Básico Federal" },
+    { "id": "medife", "nombre": "Medifé", "plan_minimo": "Clásico" },
+    { "id": "pami", "nombre": "PAMI", "convenio": true },
+    { "id": "particular", "nombre": "Atención Particular", "convenio": false, "_note": "Se acepta efectivo, débito y transferencia" }
+  ],
+
+  "horarios_detalle": {
+    "lunes":     { "apertura": "08:00", "cierre": "20:00" },
+    "martes":    { "apertura": "08:00", "cierre": "20:00" },
+    "miercoles": { "apertura": "08:00", "cierre": "20:00" },
+    "jueves":    { "apertura": "08:00", "cierre": "20:00" },
+    "viernes":   { "apertura": "08:00", "cierre": "20:00" },
+    "sabados":   { "apertura": "08:00", "cierre": "13:00" },
+    "domingos":  { "apertura": null, "cierre": null, "cerrado": true },
+    "feriados":  "Consultar por teléfono o WhatsApp"
+  },
+
+  "slots_horarios_turno": {
+    "_note": "Slots de ejemplo para el componente de agenda interactiva",
+    "interval_min": 30,
+    "manana": ["08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30"],
+    "tarde":  ["14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30"]
+  },
+
+  "stats_confianza": [
+    { "valor": "15+", "label": "años en San Rafael" },
+    { "valor": "8", "label": "especialidades" },
+    { "valor": "98%", "label": "pacientes satisfechos" },
+    { "valor": "24h", "label": "resultados de laboratorio" }
+  ]
+}

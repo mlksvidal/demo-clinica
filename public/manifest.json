@@ -1,0 +1,22 @@
+{
+  "name": "Médica Austral",
+  "short_name": "MédicaAustral",
+  "description": "Centro médico integral en San Rafael. Turnos online, 8 especialidades.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060610",
+  "theme_color": "#5B6FFF",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

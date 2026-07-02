@@ -1,0 +1,446 @@
+@import './styles/inkbrand-tokens.css';
+
+@import "tailwindcss";
+
+/* ============================================================
+   TAILWIND v4 — @theme (tokens Inkbrand como utilidades)
+   ============================================================ */
+@theme {
+  --color-bg:           var(--color-bg);
+  --color-surface:      var(--color-surface);
+  --color-text:         var(--color-text);
+  --color-muted:        var(--color-muted);
+  --color-border:       var(--color-border);
+  --color-dark:         var(--color-dark);
+
+  --color-process:      var(--color-process);
+  --color-transform:    var(--color-transform);
+  --color-result:       var(--color-result);
+
+  /* Colores fijos (no cambian dark/light) */
+  --color-ink-dark:      #0D0D14;
+  --color-ink-darker:    #060610;
+  --color-ink-surface:   #0E0E1E;
+  --color-ink-light:     #F7F7FC;
+  --color-ink-process:   #3B4EFC;
+  --color-ink-transform: #7B2DFF;
+  --color-ink-result:    #AAFF00;
+  --color-text-light:    #E4E4F2;
+  --color-text-dark:     #09090E;
+
+  /* Tipografía */
+  --font-family-sans:  'Space Grotesk', system-ui, sans-serif;
+  --font-family-body:  'Manrope', system-ui, sans-serif;
+  --font-family-mono:  ui-monospace, 'SF Mono', 'Cascadia Code', 'Fira Code', monospace;
+
+  /* Escala tipográfica fluida */
+  --font-size-xs:   clamp(0.65rem, 2vw,   0.78rem);
+  --font-size-sm:   clamp(0.8rem,  2.5vw, 0.95rem);
+  --font-size-base: clamp(0.95rem, 3vw,   1.1rem);
+  --font-size-lg:   clamp(1.1rem,  3.5vw, 1.4rem);
+  --font-size-xl:   clamp(1.4rem,  4vw,   2rem);
+  --font-size-2xl:  clamp(1.7rem,  5vw,   3.2rem);
+  --font-size-hero: clamp(2.8rem,  10vw,  7rem);
+
+  /* Spacing fluido */
+  --spacing-xs:      clamp(6px,  1.5vw, 8px);
+  --spacing-sm:      clamp(12px, 3vw,  16px);
+  --spacing-md:      clamp(20px, 5vw,  32px);
+  --spacing-lg:      clamp(36px, 8vw,  64px);
+  --spacing-xl:      clamp(56px, 10vw, 120px);
+  --spacing-2xl:     clamp(72px, 14vw, 200px);
+  --spacing-gutter:  clamp(16px, 5vw,  48px);
+
+  /* Border radius */
+  --radius-none: 0px;
+  --radius-nav:  10px;
+  --radius-pill: 100px;
+
+  /* Breakpoints */
+  --breakpoint-sm:  480px;
+  --breakpoint-md:  768px;
+  --breakpoint-lg:  1024px;
+  --breakpoint-xl:  1280px;
+  --breakpoint-2xl: 1440px;
+
+  /* Z-index */
+  --z-index-base:     0;
+  --z-index-raised:   10;
+  --z-index-dropdown: 1000;
+  --z-index-sticky:   1010;
+  --z-index-overlay:  1020;
+  --z-index-modal:    1030;
+  --z-index-toast:    1090;
+
+  /* Easing */
+  --ease-smooth:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-organic: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Keyframes */
+  --animate-fade-up:  fadeInUp 0.7s var(--ease-smooth) forwards;
+  --animate-clip-up:  clipRevealUp 0.9s var(--ease-smooth) forwards;
+  --animate-pulse-dot: pulseDot 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes clipRevealUp {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0% 0); }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ============================================================
+   RESET + BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-padding-top: var(--scroll-pad-top);
+}
+
+:where(button):focus:not(:focus-visible) {
+  outline: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-process);
+  outline-offset: 3px;
+}
+
+body {
+  font-family: var(--font);
+  font-size: var(--t-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================================
+   UTILIDADES CUSTOM
+   ============================================================ */
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Glassmorphism navbar scrolleada — ver bloque GLASS NAVBAR más abajo */
+
+/* Overlay sobre imagen hero */
+.overlay-hero {
+  background: linear-gradient(
+    to bottom,
+    rgba(6, 6, 16, 0.30) 0%,
+    rgba(6, 6, 16, 0.50) 45%,
+    rgba(6, 6, 16, 0.92) 100%
+  );
+}
+
+/* Skip link accesibilidad */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: var(--z-toast);
+  padding: 0.75rem 1.5rem;
+  background: var(--color-process);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0 0 4px 4px;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* Número de sección decorativo */
+.section-number {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+/* GSAP helpers */
+.clip-hidden {
+  clip-path: inset(0 0 100% 0);
+}
+.fade-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* Status line mono */
+.status-line {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: rgba(228, 228, 242, 0.62);
+  letter-spacing: 0.05em;
+}
+
+/* Touch targets mínimos */
+.touch-target {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+/* Especialidad grid: 1→2→4 cols */
+.especialidad-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .especialidad-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .especialidad-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Doctor grid: 1→2→3 cols */
+.doctor-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .doctor-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .doctor-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Obras sociales wrap */
+.obras-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 480px) {
+  .obras-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 768px) {
+  .obras-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Turno step indicator */
+.step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border);
+  transition: background var(--dur-mid) var(--ease-smooth),
+              transform var(--dur-mid) var(--ease-smooth);
+}
+.step-dot.active {
+  background: var(--color-process);
+  transform: scale(1.25);
+}
+.step-dot.done {
+  background: var(--color-result);
+}
+
+/* Shimmer loading skeleton */
+.skeleton {
+  background: var(--color-surface);
+  position: relative;
+  overflow: hidden;
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(228, 228, 242, 0.04) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+/* Imagen con fallback dark */
+.img-slot {
+  background: var(--color-surface);
+  position: relative;
+}
+.img-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ============================================================
+   HERO BLOBS — difusos, solo transform en keyframes
+   Opacidad ~0.10-0.13 para sobriedad clínica.
+   aria-hidden en markup. overflow:hidden en contenedor hero.
+   ============================================================ */
+
+@keyframes blob-clinic-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  35%       { transform: translate(3vw, -2vh) scale(1.07); }
+  65%       { transform: translate(-2vw, 3vh) scale(0.95); }
+}
+
+@keyframes blob-clinic-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(-3vw, 2vh) scale(1.05); }
+  72%       { transform: translate(2vw, -2vh) scale(0.97); }
+}
+
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Azul diagnóstico — superior derecho */
+.hero-blob--clinic-a {
+  width: clamp(220px, 36vw, 520px);
+  height: clamp(220px, 36vw, 520px);
+  background: radial-gradient(circle at center, rgba(91, 111, 255, 0.11) 0%, transparent 70%);
+  animation: blob-clinic-a 28s ease-in-out infinite;
+  top: -8%;
+  right: -6%;
+}
+
+/* Violeta-transform — inferior izquierdo */
+.hero-blob--clinic-b {
+  width: clamp(180px, 28vw, 400px);
+  height: clamp(180px, 28vw, 400px);
+  background: radial-gradient(circle at center, rgba(155, 80, 255, 0.10) 0%, transparent 70%);
+  animation: blob-clinic-b 36s ease-in-out infinite;
+  animation-delay: -14s;
+  bottom: 10%;
+  left: -4%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-blob { animation: none !important; }
+}
+
+/* ============================================================
+   GLASS NAVBAR — con saturate + @supports fallback
+   ============================================================ */
+
+.glass {
+  background: rgba(6, 6, 16, 0.82);
+  border-bottom: 1px solid var(--color-border);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass {
+    background: rgba(6, 6, 16, 0.55);
+    backdrop-filter: blur(20px) saturate(1.3);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  }
+}
+
+/* ============================================================
+   CARD-LIFT — hover canónico para cards principales
+   Agregar clase al <article>. El zoom de imagen requiere que
+   la <img> directa tenga transition + clase .card-lift-img
+   ============================================================ */
+
+.card-lift {
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease;
+  will-change: transform;
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(91, 111, 255, 0.08) inset;
+}
+
+/* Zoom de imagen dentro del card al hacer hover en el card */
+.card-lift:hover .card-lift-img {
+  transform: scale(1.04);
+}
+
+.card-lift-img {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================
+   REVEAL ON SCROLL — IntersectionObserver (fallback para
+   secciones sin GSAP). Estado inicial aplicado vía JS al
+   montar — el contenido nunca es invisible sin JS.
+   ============================================================ */
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger para grupos */
+.reveal-on-scroll:nth-child(2) { transition-delay: 80ms; }
+.reveal-on-scroll:nth-child(3) { transition-delay: 160ms; }
+.reveal-on-scroll:nth-child(4) { transition-delay: 240ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

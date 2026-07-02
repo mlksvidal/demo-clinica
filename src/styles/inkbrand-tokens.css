@@ -1,0 +1,136 @@
+/*
+ * inkbrand-tokens.css
+ * Sistema de tokens Inkbrand — extraídos verbatim de inkbrand.com.ar (:root inline CSS)
+ * Portables: este archivo puede copiarse a cualquier demo de la tanda Inkbrand.
+ *
+ * Anti-patterns HIGH (NO violar):
+ *   - NO verde hospitalario (#008000, #27AE60) — usar azul diagnóstico
+ *   - NO teal/cyan/azul SaaS genérico (#3B82F6)
+ *   - NO border-radius > 4px en cards o contenido
+ *   - NO shadow-sm uniforme en cards
+ *   - NO Inter/Roboto como tipografía display
+ */
+
+/* ============================================================
+   TIPOGRAFÍA — Self-hosted woff2 (latin subset, sin round-trip a Google)
+   Archivos en /public/fonts/
+   ============================================================ */
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ============================================================
+   :root — DARK por defecto (forzado con data-theme="dark")
+   ============================================================ */
+:root {
+  color-scheme: dark;
+
+  /* --- Colores base (dark) --- */
+  --color-bg:        #060610;
+  --color-text:      #E4E4F2;
+  --color-surface:   #0E0E1E;
+  --color-dark:      #030308;
+  --color-muted:     rgba(228, 228, 242, 0.62);
+  --color-border:    rgba(228, 228, 242, 0.08);
+
+  /* --- Tri-color eléctrico (dark shift) --- */
+  --color-process:   #5B6FFF;
+  --color-transform: #9B50FF;
+  --color-result:    #C8FF00;
+
+  /* --- Sección narrativa --- */
+  --color-dark-section: #0D0D14;
+
+  /* --- Tags con opacidad --- */
+  --color-process-bg:   rgba(91, 111, 255, 0.10);
+  --color-process-bd:   rgba(91, 111, 255, 0.28);
+  --color-transform-bg: rgba(155, 80, 255, 0.10);
+  --color-transform-bd: rgba(155, 80, 255, 0.28);
+  --color-result-bg:    rgba(200, 255, 0, 0.12);
+  --color-result-bd:    rgba(200, 255, 0, 0.32);
+
+  /* --- Tipografía --- */
+  --font:      'Space Grotesk', system-ui, sans-serif;
+  --font-sec:  'Manrope', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Fira Code', monospace;
+
+  /* --- Escala tipográfica fluida --- */
+  --t-xs:   clamp(0.65rem, 2vw,   0.78rem);
+  --t-sm:   clamp(0.8rem,  2.5vw, 0.95rem);
+  --t-base: clamp(0.95rem, 3vw,   1.1rem);
+  --t-lg:   clamp(1.1rem,  3.5vw, 1.4rem);
+  --t-xl:   clamp(1.4rem,  4vw,   2rem);
+  --t-2xl:  clamp(1.7rem,  5vw,   3.2rem);
+  --t-hero: clamp(2.8rem,  10vw,  7rem);
+
+  /* --- Spacing fluido --- */
+  --s-xs:   clamp(6px,  1.5vw, 8px);
+  --s-sm:   clamp(12px, 3vw,  16px);
+  --s-md:   clamp(20px, 5vw,  32px);
+  --s-lg:   clamp(36px, 8vw,  64px);
+  --s-xl:   clamp(56px, 10vw, 120px);
+  --s-2xl:  clamp(72px, 14vw, 200px);
+  --gutter: clamp(16px, 5vw,  48px);
+  --wrap:   1240px;
+
+  /* --- Border radius --- */
+  --pill:       100px;
+  --radius-nav: 10px;
+
+  /* --- Motion --- */
+  --ease-smooth:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-organic: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast:    200ms;
+  --dur-mid:     350ms;
+  --dur-reveal:  900ms;
+  --dur-scroll:  700ms;
+  --dur-stagger: 60ms;
+  --dur-theme:   450ms;
+  --dur-parallax-scrub: 1;
+
+  /* --- Layout --- */
+  --scroll-pad-top: 5.5rem;
+  --nav-height:     72px;
+
+  /* --- Z-index scale --- */
+  --z-base:     0;
+  --z-raised:   10;
+  --z-dropdown: 1000;
+  --z-sticky:   1010;
+  --z-overlay:  1020;
+  --z-modal:    1030;
+  --z-toast:    1090;
+}
+
+/* ============================================================
+   PREFERS-REDUCED-MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

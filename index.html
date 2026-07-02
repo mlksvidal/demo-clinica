@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es" dir="ltr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- SEO -->
+    <title>Médica Austral — Centro Médico · San Rafael, Mendoza</title>
+    <meta name="description" content="Centro médico integral en San Rafael, Mendoza. 8 especialidades, turnos online en minutos. Diagnóstico claro. Atención real." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#060610" />
+    <link rel="canonical" href="https://inkbrand-austral.vercel.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Médica Austral — Centro Médico · San Rafael, Mendoza" />
+    <meta property="og:description" content="8 especialidades, equipo médico de 15+ años en San Rafael. Turnos online en minutos. Diagnóstico claro. Atención real." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://inkbrand-austral.vercel.app/" />
+    <meta property="og:image" content="https://inkbrand-austral.vercel.app/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Médica Austral — Centro médico moderno en San Rafael, Mendoza. Instalaciones de diagnóstico de vanguardia." />
+    <meta property="og:site_name" content="Médica Austral" />
+    <meta property="og:locale" content="es_AR" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Médica Austral — Centro Médico San Rafael" />
+    <meta name="twitter:description" content="8 especialidades, turnos online en minutos. San Rafael, Mendoza." />
+    <meta name="twitter:image" content="https://inkbrand-austral.vercel.app/assets/og-image.jpg" />
+
+    <!-- PWA manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Preload LCP crítico + fuentes self-hosted -->
+    <link rel="preload" as="image" href="/assets/hero.webp" type="image/webp" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/space-grotesk-latin.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/manrope-latin.woff2" />
+
+    <!-- Prefetch secciones probables -->
+    <link rel="prefetch" href="#especialidades" />
+    <link rel="prefetch" href="#turnos" />
+
+    <!-- DNS prefetch OSM tiles -->
+    <link rel="dns-prefetch" href="https://tile.openstreetmap.org" />
+    <link rel="dns-prefetch" href="https://www.openstreetmap.org" />
+
+    <!-- JSON-LD — MedicalClinic / LocalBusiness -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["MedicalClinic", "LocalBusiness"],
+      "name": "Médica Austral",
+      "legalName": "Centro Médico Austral S.R.L.",
+      "description": "Centro médico integral en San Rafael, Mendoza. 8 especialidades médicas, turnos online y tecnología de diagnóstico de vanguardia.",
+      "url": "https://inkbrand-austral.vercel.app/",
+      "telephone": "+54-260-447-8800",
+      "email": "turnos@medicaaustral.com.ar",
+      "priceRange": "$$",
+      "currenciesAccepted": "ARS",
+      "paymentAccepted": "Efectivo, Débito, Transferencia, Obras Sociales",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Avenida Constitución 1480",
+        "addressLocality": "San Rafael",
+        "addressRegion": "Mendoza",
+        "postalCode": "5600",
+        "addressCountry": "AR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -34.6175,
+        "longitude": -68.3298
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "08:00",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday"],
+          "opens": "08:00",
+          "closes": "13:00"
+        }
+      ],
+      "medicalSpecialty": [
+        "Clinica Medica",
+        "Cardiologia",
+        "Ginecologia y Obstetricia",
+        "Traumatologia y Ortopedia",
+        "Pediatria",
+        "Dermatologia",
+        "Nutricion Clinica",
+        "Laboratorio y Diagnostico"
+      ],
+      "sameAs": [
+        "https://instagram.com/medicaaustral"
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <noscript>Este sitio requiere JavaScript para funcionar correctamente.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
